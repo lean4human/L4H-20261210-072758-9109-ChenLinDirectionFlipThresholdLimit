@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k = 1 the single sign determines the only arc. The positive tail in the target excludes k = 0.",
+      "clause": "path-orientation",
+      "conclusion": "The +1 branch preserves the arc from the preceding to the following vertex, and the −1 branch requires the reverse arc.",
+      "definitions": "Fin (k + 1) indexes v₀ through vₖ. The operations castSucc and succ select the preceding and following vertices in that order.",
+      "dependencies": "The encoding uses finite vertex and edge indices, an integer subtype, and the chosen host relation.",
+      "hypotheses": "The integer subtype permits only −1 or +1, so the else branch exactly represents xᵢ = −1.",
+      "nonvacuity": "At every positive length, the constant +1 and constant −1 functions are two explicit sign vectors.",
+      "quantifiers": "At each positive length a function on Fin k selects either sign independently on every edge. The arc predicate checks all edge indices.",
+      "scope_and_credit": "Chen and Lin give both arc directions in the sign convention on p. 2 and restate the sign encoding in §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last edge index contributes zero. A one-edge path has no adjacent pair, and at k = 0 the sum is empty.",
+      "clause": "direction-flips",
+      "conclusion": "The natural-number sum counts internal sources and sinks, with one contribution for each such vertex.",
+      "definitions": "At zero-based index i the sum compares signs i and i + 1. Their shared vertex is vᵢ₊₁ in the paper.",
+      "dependencies": "The flip count depends only on the signs and finite indices. The threshold uses that count in a strict inequality.",
+      "hypotheses": "The guard i.val + 1 < k licenses the second index. Product −1 detects precisely the opposite-sign pairs.",
+      "nonvacuity": "The sign vector (+1, −1) contributes one flip at the shared vertex, while a constant vector contributes zero.",
+      "quantifiers": "Each adjacent pair of signs in every orientation is examined exactly once by the sum over Fin k.",
+      "scope_and_credit": "The internal vertex and product condition are from the sign-vector paragraph on p. 2 of Chen and Lin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton tournament has an empty edge relation. Nonempty keeps the cardinality in the denominator positive.",
+      "clause": "tournament-hosts",
+      "conclusion": "This relation describes the oriented complete graphs of the source, over the finite nonempty types relevant to density.",
+      "definitions": "Irreflexivity forbids self-loops. Xor on the two ordered arcs requires exactly one of the arcs between distinct vertices.",
+      "dependencies": "IsTournament constrains only the relation. The TAS quantifier supplies the host’s finiteness and nonemptiness.",
+      "hypotheses": "The TAS binder supplies Fintype and Nonempty on V, then assumes IsTournament of the chosen host relation.",
+      "nonvacuity": "The domain includes both the singleton host and the two-vertex host with exactly one directed arc.",
+      "quantifiers": "The relation must satisfy the loop condition at every vertex and the exclusive-arc condition on every distinct pair.",
+      "scope_and_credit": "The p. 1 definition in Chen and Lin says that a tournament is an oriented complete graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In a singleton host the count is zero for every positive-length path and the denominator is one.",
+      "clause": "homomorphisms-and-density",
+      "conclusion": "The quotient equals the homomorphism density of the oriented path and permits repeated images wherever arcs allow them.",
+      "definitions": "Nat.card of the subtype counts arc-preserving vertex maps. The real denominator is the host cardinality to the k + 1 power.",
+      "dependencies": "The definition depends on ArcPreserving and vertex cardinality. Its subtype contains every map satisfying the arc condition.",
+      "hypotheses": "The host is finite and nonempty in TAS, so the map space is finite and the real denominator is positive.",
+      "nonvacuity": "The one-edge path maps along the unique arc of a two-vertex tournament, giving one map and density 1/4.",
+      "quantifiers": "For each path and host, the counted objects are all maps from Fin (k + 1) into V that preserve each arc.",
+      "scope_and_credit": "The source defines arc-preserving homomorphisms and the normalization by source vertex count on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton tournament is included. Its density is zero for a positive-length path and satisfies the upper bound.",
+      "clause": "anti-sidorenko-bound",
+      "conclusion": "Lean uses the weak upper bound density ≤ (1 / 2)^k. The frozen display writes the same bound as 2 to the power −k.",
+      "definitions": "For a k-edge path, (1/2) raised to the paper’s edge count is the real power (1 / 2) ^ k in Lean.",
+      "dependencies": "TAS uses the all-map density and the tournament predicate at each finite order, with the length fixing the exponent.",
+      "hypotheses": "The universal density comparison applies whenever the chosen relation satisfies the tournament predicate.",
+      "nonvacuity": "For every positive order n, the ordered vertices of Fin n with forward arcs supply a host of that order.",
+      "quantifiers": "TAS for a given orientation requires the bound for every finite nonempty vertex type and every tournament relation on it.",
+      "scope_and_credit": "Definition 1.2 on p. 2 prescribes this upper bound for each tournament.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = k every orientation qualifies for the implication, since at most k − 1 internal vertices can flip for k ≥ 1.",
+      "clause": "strict-maximum",
+      "conclusion": "The computed f(k) is the exact maximum over the stated set of candidates and is between 0 and k inclusive.",
+      "definitions": "Finset.range (k + 1) supplies 0 through k. The filter retains the admissible candidates and max′ returns the largest.",
+      "dependencies": "Candidate membership depends on flips and TAS, and the finite maximum uses the proof of nonemptiness.",
+      "hypotheses": "The premise flips x < m implements fewer than m. The implication excludes equal flip counts at that threshold.",
+      "nonvacuity": "Zero belongs to the candidate set and passes the filter because every natural flip count is nonnegative.",
+      "quantifiers": "For each length and threshold candidate m, every sign vector whose flip count is below m must satisfy TAS.",
+      "scope_and_credit": "The maximum is defined on p. 2 and reiterated on p. 19. Corollary 1.4 on p. 3 gives a lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff forces k to be positive, so the ratio uses a positive denominator throughout the tested tail.",
+      "clause": "existence-of-real-limit",
+      "conclusion": "The strict error bound for every positive real tolerance is existence of a real limit of the full sequence f(k)/k.",
+      "definitions": "Lean casts f(k) and k to real numbers before division, then uses the absolute error of the quotient from L.",
+      "dependencies": "The convergence assertion uses the exact threshold maximum and the real epsilon criterion.",
+      "hypotheses": "The conditions K ≥ 1 and k ≥ K cover all sufficiently large positive integer lengths.",
+      "nonvacuity": "Each tail includes K and arbitrarily large positive lengths. Every ratio in a positive tail lies in [0, 1].",
+      "quantifiers": "There exists a real L and every real ε > 0 admits a natural K ≥ 1 that works for every natural k ≥ K.",
+      "scope_and_credit": "Question 6.1 on p. 19 asks for existence. TrureTuring proves that assertion at the fixed declaration. Problem 6.2 asks for the exact lower-limit value.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "af2cf3062eb6498adf407b901242813650dc5e158de54ccd3ea01a3176fa9452",
+  "repository": "lean4human/L4H-20261210-072758-9109-ChenLinDirectionFlipThresholdLimit",
+  "reviewer_operation": "site-review-_pbE1uD_GMRt7dQgfiXGdRY1UdJGT_9SJlyPOhVBsIY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target cover the entire affirmative assertion of Chen and Lin’s Question 6.1, including both arc directions, precisely the internal flips, every arc-preserving map into each finite nonempty tournament, the upper density bound, the exact strict threshold maximum, and real convergence over the positive integer tail. The paper’s lower bound and its separate request for the numerical lower limit are accounted for as background and as Problem 6.2 respectively.",
+  "source_digest": "5dbbdea29050e4242184efd581e6dff101ef5bfa883d77af3a3390761e785697",
+  "target_id": "proposition"
+}
