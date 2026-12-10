@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072758-9109-ChenLinDirectionFlipThresholdLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $k$, let $P_k(x)$ be the orientation of the path on vertices $v_0,\\ldots,v_k$ given by $x=(x_1,\\ldots,x_k)\\in\\{-1,1\\}^k$. The $i$th edge points from $v_{i-1}$ to $v_i$ if $x_i=1$ and from $v_i$ to $v_{i-1}$ if $x_i=-1$. A direction flip is an internal vertex $v_i$ with $x_i x_{i+1}=-1$.\n\nFor a finite nonempty tournament $T$, let $\\operatorname{Hom}(P_k(x),T)$ be the set of all arc-preserving vertex maps from $P_k(x)$ to $T$. The path $P_k(x)$ is tournament anti-Sidorenko if, for every such $T$,\n$$\nt(P_k(x),T)=\\frac{|\\operatorname{Hom}(P_k(x),T)|}{|V(T)|^{k+1}}\\le 2^{-k}.\n$$\n\nLet $f(k)$ be the largest $m\\in\\{0,1,\\ldots,k\\}$ such that every orientation of the $k$-edge path with strictly fewer than $m$ direction flips is tournament anti-Sidorenko. Does the real limit $\\lim_{k\\to\\infty} f(k)/k$ exist?",
+          "title": "Does the tournament anti-Sidorenko direction-flip threshold ratio converge? (Chen–Lin, Question 6.1)",
+          "value": "Corollary 1.4 bounds $\\liminf_{k\\to\\infty}f(k)/k$ below by $1/1665$. Convergence would give a single asymptotic threshold ratio across all path lengths."
+        },
+        "zh": {
+          "statement": "对正整数 $k$，在顶点为 $v_0,\\ldots,v_k$ 的路径上，用符号向量 $x=(x_1,\\ldots,x_k)\\in\\{-1,1\\}^k$ 给出定向 $P_k(x)$。若 $x_i=1$，第 $i$ 条边从 $v_{i-1}$ 指向 $v_i$。若 $x_i=-1$，该边从 $v_i$ 指向 $v_{i-1}$。满足 $x_i x_{i+1}=-1$ 的内部顶点 $v_i$ 称为一个方向翻转。\n\n对有限非空竞赛图 $T$，记 $\\operatorname{Hom}(P_k(x),T)$ 为从 $P_k(x)$ 到 $T$ 的所有保持有向边的顶点映射。若对每个这样的 $T$ 都有\n$$\nt(P_k(x),T)=\\frac{|\\operatorname{Hom}(P_k(x),T)|}{|V(T)|^{k+1}}\\le 2^{-k},\n$$\n则称 $P_k(x)$ 具有竞赛图反 Sidorenko 性。\n\n在 $m\\in\\{0,1,\\ldots,k\\}$ 中取满足下述条件的最大值，记作 $f(k)$。这条 $k$ 边路径的任意定向，只要方向翻转数严格小于 $m$，就具有竞赛图反 Sidorenko 性。实数极限 $\\lim_{k\\to\\infty} f(k)/k$ 是否存在？",
+          "title": "竞赛图反 Sidorenko 性的方向翻转阈值比是否收敛？（Chen–Lin 问题 6.1）",
+          "value": "原文推论 1.4 给出 $\\liminf_{k\\to\\infty}f(k)/k\\ge 1/1665$。若比值收敛，随路径长度趋于无穷便有一个确定的渐近阈值比。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hao Chen",
+          "Yupeng Lin"
+        ],
+        "locator": "arXiv:2609.14655v1, §6, Question 6.1, printed and PDF p. 19. Definitions on pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Hao Chen and Yupeng Lin pose Question 6.1 and give a lower bound on the lower limit in Corollary 1.4. The TrureTuring theorem source_fullConvergence at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 proves existence of the limit for the full question.",
+        "revision": "78906d6542c0253d5dc08ff9176f13f2756ecb27",
+        "sha256": "5dbbdea29050e4242184efd581e6dff101ef5bfa883d77af3a3390761e785697"
+      },
+      "state": "preparing",
+      "target_digest": "ad58ce831146c54f8b1a9c64ed684836ed08f87447f6033a1048c6246534fcbd"
+    }
+  }
 }
