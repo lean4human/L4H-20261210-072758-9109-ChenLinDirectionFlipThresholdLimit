@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $k$, let $P_k(x)$ be the orientation of the path on vertices $v_0,\\ldots,v_k$ given by $x=(x_1,\\ldots,x_k)\\in\\{-1,1\\}^k$. The $i$th edge points from $v_{i-1}$ to $v_i$ if $x_i=1$ and from $v_i$ to $v_{i-1}$ if $x_i=-1$.",
+      "id": "path-orientation",
+      "lean_fragment": "abbrev ChenLinFlipTarget.Sign := {z : ℤ // z = -1 ∨ z = 1}\n\ndef ChenLinFlipTarget.flips {k : ℕ} (x : Fin k → ChenLinFlipTarget.Sign) : ℕ :=\n  ∑ i : Fin k, if h : i.val + 1 < k then\n    (if (x i : ℤ) * (x ⟨i.val + 1, h⟩ : ℤ) = -1 then 1 else 0) else 0\n\ndef ChenLinFlipTarget.ArcPreserving {k : ℕ} {V : Type*} (R : V → V → Prop)\n    (x : Fin k → ChenLinFlipTarget.Sign) (φ : Fin (k + 1) → V) : Prop :=\n  ∀ i : Fin k, if (x i : ℤ) = 1 then R (φ i.castSucc) (φ i.succ)\n    else R (φ i.succ) (φ i.castSucc)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A direction flip is an internal vertex $v_i$ with $x_i x_{i+1}=-1$.",
+      "id": "direction-flips",
+      "lean_fragment": "def ChenLinFlipTarget.flips {k : ℕ} (x : Fin k → ChenLinFlipTarget.Sign) : ℕ :=\n  ∑ i : Fin k, if h : i.val + 1 < k then\n    (if (x i : ℤ) * (x ⟨i.val + 1, h⟩ : ℤ) = -1 then 1 else 0) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A tournament has no loops and has exactly one directed edge between each pair of distinct vertices.",
+      "id": "tournament-hosts",
+      "lean_fragment": "def ChenLinFlipTarget.IsTournament {V : Type*} (R : V → V → Prop) : Prop :=\n  (∀ v, ¬ R v v) ∧ ∀ u v, u ≠ v → Xor (R u v) (R v u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite nonempty tournament $T$, let $\\operatorname{Hom}(P_k(x),T)$ be the set of all arc-preserving vertex maps from $P_k(x)$ to $T$. The path $P_k(x)$ is tournament anti-Sidorenko if, for every such $T$,\n$$\nt(P_k(x),T)=\\frac{|\\operatorname{Hom}(P_k(x),T)|}{|V(T)|^{k+1}}\\le 2^{-k}.\n$$",
+      "id": "homomorphisms-and-density",
+      "lean_fragment": "def ChenLinFlipTarget.ArcPreserving {k : ℕ} {V : Type*} (R : V → V → Prop)\n    (x : Fin k → ChenLinFlipTarget.Sign) (φ : Fin (k + 1) → V) : Prop :=\n  ∀ i : Fin k, if (x i : ℤ) = 1 then R (φ i.castSucc) (φ i.succ)\n    else R (φ i.succ) (φ i.castSucc)\n\nnoncomputable def ChenLinFlipTarget.density {k : ℕ} {V : Type*} [Fintype V]\n    (R : V → V → Prop) (x : Fin k → ChenLinFlipTarget.Sign) : ℝ :=\n  (Nat.card {φ : Fin (k + 1) → V // ChenLinFlipTarget.ArcPreserving R x φ} : ℝ) /\n    (Fintype.card V : ℝ) ^ (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The path $P_k(x)$ is tournament anti-Sidorenko if, for every such $T$,\n$$\nt(P_k(x),T)=\\frac{|\\operatorname{Hom}(P_k(x),T)|}{|V(T)|^{k+1}}\\le 2^{-k}.\n$$",
+      "id": "anti-sidorenko-bound",
+      "lean_fragment": "def ChenLinFlipTarget.TAS {k : ℕ} (x : Fin k → ChenLinFlipTarget.Sign) : Prop :=\n  ∀ (V : Type) [Fintype V] [Nonempty V] (R : V → V → Prop),\n    ChenLinFlipTarget.IsTournament R → ChenLinFlipTarget.density R x ≤ (1 / 2 : ℝ) ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $f(k)$ be the largest $m\\in\\{0,1,\\ldots,k\\}$ such that every orientation of the $k$-edge path with strictly fewer than $m$ direction flips is tournament anti-Sidorenko.",
+      "id": "strict-maximum",
+      "lean_fragment": "noncomputable def ChenLinFlipTarget.thresholds (k : ℕ) : Finset ℕ := by\n  classical\n  exact (Finset.range (k + 1)).filter fun m =>\n    ∀ x : Fin k → ChenLinFlipTarget.Sign, ChenLinFlipTarget.flips x < m → ChenLinFlipTarget.TAS x\n\nprivate theorem ChenLinFlipTarget.thresholds_nonempty (k : ℕ) :\n    (ChenLinFlipTarget.thresholds k).Nonempty := by\n  classical\n  exact ⟨0, by simp [ChenLinFlipTarget.thresholds]⟩\n\nnoncomputable def ChenLinFlipTarget.f (k : ℕ) : ℕ :=\n  (ChenLinFlipTarget.thresholds k).max' (ChenLinFlipTarget.thresholds_nonempty k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the real limit $\\lim_{k\\to\\infty} f(k)/k$ exist?",
+      "id": "existence-of-real-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ L : ℝ, ∀ ε : ℝ, 0 < ε → ∃ K : ℕ, 1 ≤ K ∧\n    ∀ k : ℕ, K ≤ k → |(ChenLinFlipTarget.f k : ℝ) / (k : ℝ) - L| < ε\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-78906d6542c0253d5dc08ff9176f13f2756ecb27",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the strict threshold maximum, all finite nonempty tournaments, and real convergence across all positive lengths. The fixed TrureTuring declaration supplies an affirmative formal answer.",
+      "credit": "Hao Chen and Yupeng Lin posed Question 6.1 in arXiv:2609.14655v1 and proved Corollary 1.4. The affirmative formal proof is TrureTuring’s source_fullConvergence at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Corollary 1.4 gives a lower bound of 1/1665 for the lower limit of the strict direction-flip threshold ratio. Question 6.1 asks whether the full sequence has a real limit.",
+      "statement": "For a positive integer $k$, let $P_k(x)$ be the orientation of the path on vertices $v_0,\\ldots,v_k$ given by $x=(x_1,\\ldots,x_k)\\in\\{-1,1\\}^k$. The $i$th edge points from $v_{i-1}$ to $v_i$ if $x_i=1$ and from $v_i$ to $v_{i-1}$ if $x_i=-1$. A direction flip is an internal vertex $v_i$ with $x_i x_{i+1}=-1$.\n\nFor a finite nonempty tournament $T$, let $\\operatorname{Hom}(P_k(x),T)$ be the set of all arc-preserving vertex maps from $P_k(x)$ to $T$. The path $P_k(x)$ is tournament anti-Sidorenko if, for every such $T$,\n$$\nt(P_k(x),T)=\\frac{|\\operatorname{Hom}(P_k(x),T)|}{|V(T)|^{k+1}}\\le 2^{-k}.\n$$\n\nLet $f(k)$ be the largest $m\\in\\{0,1,\\ldots,k\\}$ such that every orientation of the $k$-edge path with strictly fewer than $m$ direction flips is tournament anti-Sidorenko. Does the real limit $\\lim_{k\\to\\infty} f(k)/k$ exist?",
+      "title": "Does the tournament anti-Sidorenko direction-flip threshold ratio converge? (Chen–Lin, Question 6.1)"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化严格翻转条件下的精确最大值，检验所有有限非空竞赛图，并断言阈值比实数极限存在。固定的 TrureTuring 声明给出肯定的形式化解答。",
+      "credit": "Hao Chen 与 Yupeng Lin 在 arXiv:2609.14655v1 提出问题 6.1 并证明推论 1.4。肯定的形式化解答见 TrureTuring 提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 source_fullConvergence。",
+      "motivation": "原文推论 1.4 给出严格方向翻转阈值比下极限的下界 1/1665。问题 6.1 进一步问，这个比值在路径长度遍历正整数时是否收敛。",
+      "statement": "对正整数 $k$，在顶点为 $v_0,\\ldots,v_k$ 的路径上，用符号向量 $x=(x_1,\\ldots,x_k)\\in\\{-1,1\\}^k$ 给出定向 $P_k(x)$。若 $x_i=1$，第 $i$ 条边从 $v_{i-1}$ 指向 $v_i$。若 $x_i=-1$，该边从 $v_i$ 指向 $v_{i-1}$。满足 $x_i x_{i+1}=-1$ 的内部顶点 $v_i$ 称为一个方向翻转。\n\n对有限非空竞赛图 $T$，记 $\\operatorname{Hom}(P_k(x),T)$ 为从 $P_k(x)$ 到 $T$ 的所有保持有向边的顶点映射。若对每个这样的 $T$ 都有\n$$\nt(P_k(x),T)=\\frac{|\\operatorname{Hom}(P_k(x),T)|}{|V(T)|^{k+1}}\\le 2^{-k},\n$$\n则称 $P_k(x)$ 具有竞赛图反 Sidorenko 性。\n\n在 $m\\in\\{0,1,\\ldots,k\\}$ 中取满足下述条件的最大值，记作 $f(k)$。这条 $k$ 边路径的任意定向，只要方向翻转数严格小于 $m$，就具有竞赛图反 Sidorenko 性。实数极限 $\\lim_{k\\to\\infty} f(k)/k$ 是否存在？",
+      "title": "竞赛图反 Sidorenko 性的方向翻转阈值比是否收敛？（Chen–Lin 问题 6.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072758-9109-ChenLinDirectionFlipThresholdLimit",
+  "review_scope": {
+    "boundary_cases": "The threshold set contains 0 and includes k as a candidate. Path endpoints are excluded from the flip count. K ≥ 1 ensures a positive denominator.",
+    "correspondence": {
+      "conclusion": "The existence of a real L with arbitrarily small absolute error on an eventual positive tail expresses convergence.",
+      "correspondence": "ArcPreserving and flips use consecutive edges, TAS binds every tournament relation, thresholds encodes fewer than m, and wishpool_target_prop gives the real epsilon criterion.",
+      "definitions": "The frozen README defines path orientations and flips, all-map tournament homomorphism density, TAS, and the strict maximum from pp. 1–2.",
+      "hypotheses": "Path lengths in the limit are positive integers, edge signs are ±1, and TAS tests all finite nonempty loopless tournaments.",
+      "reviewer": "site-review-_pbE1uD_GMRt7dQgfiXGdRY1UdJGT_9SJlyPOhVBsIY",
+      "scope": "The target is Question 6.1 in full. Problem 6.2 on p. 19 separately asks for the numerical lower limit. Corollary 1.4 in the original paper gives a lower bound.",
+      "source_statement": "Question 6.1 at arXiv:2609.14655v1 §6, p. 19 asks whether f(k)/k has a real limit through all positive integer lengths."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the predicates in the target. The proof candidate imports the fixed TrureTuring module and cites source_fullConvergence.",
+    "domains": "Natural path lengths, sign functions on Fin k, finite nonempty vertex types with a tournament relation, and real limits and tolerances.",
+    "nonvacuity": "Each length admits sign vectors, singleton hosts are allowed, zero belongs to the threshold set, and each tail contains infinitely many positive lengths.",
+    "preparer": "site-publication-78906d6542c0253d5dc08ff9176f13f2756ecb27",
+    "reviewer": "site-review-_pbE1uD_GMRt7dQgfiXGdRY1UdJGT_9SJlyPOhVBsIY",
+    "source_sha256": "5dbbdea29050e4242184efd581e6dff101ef5bfa883d77af3a3390761e785697",
+    "target_digest": "ad58ce831146c54f8b1a9c64ed684836ed08f87447f6033a1048c6246534fcbd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hao Chen",
+      "Yupeng Lin"
+    ],
+    "locator": "arXiv:2609.14655v1, §6, Question 6.1, printed and PDF p. 19. Definitions on pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Hao Chen and Yupeng Lin pose Question 6.1 and give a lower bound on the lower limit in Corollary 1.4. The TrureTuring theorem source_fullConvergence at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 proves existence of the limit for the full question.",
+    "revision": "78906d6542c0253d5dc08ff9176f13f2756ecb27",
+    "sha256": "5dbbdea29050e4242184efd581e6dff101ef5bfa883d77af3a3390761e785697"
+  },
+  "source_digest": "5dbbdea29050e4242184efd581e6dff101ef5bfa883d77af3a3390761e785697",
+  "sources": {
+    "README.md": {
+      "sha256": "5dbbdea29050e4242184efd581e6dff101ef5bfa883d77af3a3390761e785697"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef ChenLinFlipTarget.IsTournament {V : Type*} (R : V → V → Prop) : Prop :=\n  (∀ v, ¬ R v v) ∧ ∀ u v, u ≠ v → Xor (R u v) (R v u)\n\nabbrev ChenLinFlipTarget.Sign := {z : ℤ // z = -1 ∨ z = 1}\n\ndef ChenLinFlipTarget.flips {k : ℕ} (x : Fin k → ChenLinFlipTarget.Sign) : ℕ :=\n  ∑ i : Fin k, if h : i.val + 1 < k then\n    (if (x i : ℤ) * (x ⟨i.val + 1, h⟩ : ℤ) = -1 then 1 else 0) else 0\n\ndef ChenLinFlipTarget.ArcPreserving {k : ℕ} {V : Type*} (R : V → V → Prop)\n    (x : Fin k → ChenLinFlipTarget.Sign) (φ : Fin (k + 1) → V) : Prop :=\n  ∀ i : Fin k, if (x i : ℤ) = 1 then R (φ i.castSucc) (φ i.succ)\n    else R (φ i.succ) (φ i.castSucc)\n\nnoncomputable def ChenLinFlipTarget.density {k : ℕ} {V : Type*} [Fintype V]\n    (R : V → V → Prop) (x : Fin k → ChenLinFlipTarget.Sign) : ℝ :=\n  (Nat.card {φ : Fin (k + 1) → V // ChenLinFlipTarget.ArcPreserving R x φ} : ℝ) /\n    (Fintype.card V : ℝ) ^ (k + 1)\n\ndef ChenLinFlipTarget.TAS {k : ℕ} (x : Fin k → ChenLinFlipTarget.Sign) : Prop :=\n  ∀ (V : Type) [Fintype V] [Nonempty V] (R : V → V → Prop),\n    ChenLinFlipTarget.IsTournament R → ChenLinFlipTarget.density R x ≤ (1 / 2 : ℝ) ^ k\n\nnoncomputable def ChenLinFlipTarget.thresholds (k : ℕ) : Finset ℕ := by\n  classical\n  exact (Finset.range (k + 1)).filter fun m =>\n    ∀ x : Fin k → ChenLinFlipTarget.Sign, ChenLinFlipTarget.flips x < m → ChenLinFlipTarget.TAS x\n\nprivate theorem ChenLinFlipTarget.thresholds_nonempty (k : ℕ) :\n    (ChenLinFlipTarget.thresholds k).Nonempty := by\n  classical\n  exact ⟨0, by simp [ChenLinFlipTarget.thresholds]⟩\n\nnoncomputable def ChenLinFlipTarget.f (k : ℕ) : ℕ :=\n  (ChenLinFlipTarget.thresholds k).max' (ChenLinFlipTarget.thresholds_nonempty k)\n\ndef wishpool_target_prop : Prop :=\n  ∃ L : ℝ, ∀ ε : ℝ, 0 < ε → ∃ K : ℕ, 1 ≤ K ∧\n    ∀ k : ℕ, K ≤ k → |(ChenLinFlipTarget.f k : ℝ) / (k : ℝ) - L| < ε\n",
+    "state": "preparing",
+    "target_digest": "ad58ce831146c54f8b1a9c64ed684836ed08f87447f6033a1048c6246534fcbd"
+  },
+  "target_id": "proposition"
+}

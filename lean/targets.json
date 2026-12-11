@@ -24,6 +24,30 @@
           "value": "原文推论 1.4 给出 $\\liminf_{k\\to\\infty}f(k)/k\\ge 1/1665$。若比值收敛，随路径长度趋于无穷便有一个确定的渐近阈值比。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold set contains 0 and includes k as a candidate. Path endpoints are excluded from the flip count. K ≥ 1 ensures a positive denominator.",
+        "correspondence": {
+          "conclusion": "The existence of a real L with arbitrarily small absolute error on an eventual positive tail expresses convergence.",
+          "correspondence": "ArcPreserving and flips use consecutive edges, TAS binds every tournament relation, thresholds encodes fewer than m, and wishpool_target_prop gives the real epsilon criterion.",
+          "definitions": "The frozen README defines path orientations and flips, all-map tournament homomorphism density, TAS, and the strict maximum from pp. 1–2.",
+          "hypotheses": "Path lengths in the limit are positive integers, edge signs are ±1, and TAS tests all finite nonempty loopless tournaments.",
+          "reviewer": "site-review-_pbE1uD_GMRt7dQgfiXGdRY1UdJGT_9SJlyPOhVBsIY",
+          "scope": "The target is Question 6.1 in full. Problem 6.2 on p. 19 separately asks for the numerical lower limit. Corollary 1.4 in the original paper gives a lower bound.",
+          "source_statement": "Question 6.1 at arXiv:2609.14655v1 §6, p. 19 asks whether f(k)/k has a real limit through all positive integer lengths."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the predicates in the target. The proof candidate imports the fixed TrureTuring module and cites source_fullConvergence.",
+        "domains": "Natural path lengths, sign functions on Fin k, finite nonempty vertex types with a tournament relation, and real limits and tolerances.",
+        "evidence": {
+          "audit_sha256": "d8dd250866331cb1a0fdd455c1ec46e2accdeb00682722d75c7e2d64e53bc33d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "af2cf3062eb6498adf407b901242813650dc5e158de54ccd3ea01a3176fa9452"
+        },
+        "nonvacuity": "Each length admits sign vectors, singleton hosts are allowed, zero belongs to the threshold set, and each tail contains infinitely many positive lengths.",
+        "preparer": "site-publication-78906d6542c0253d5dc08ff9176f13f2756ecb27",
+        "reviewer": "site-review-_pbE1uD_GMRt7dQgfiXGdRY1UdJGT_9SJlyPOhVBsIY",
+        "source_sha256": "5dbbdea29050e4242184efd581e6dff101ef5bfa883d77af3a3390761e785697",
+        "target_digest": "ad58ce831146c54f8b1a9c64ed684836ed08f87447f6033a1048c6246534fcbd"
+      },
       "source": {
         "authors": [
           "Hao Chen",
@@ -35,7 +59,7 @@
         "revision": "78906d6542c0253d5dc08ff9176f13f2756ecb27",
         "sha256": "5dbbdea29050e4242184efd581e6dff101ef5bfa883d77af3a3390761e785697"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ad58ce831146c54f8b1a9c64ed684836ed08f87447f6033a1048c6246534fcbd"
     }
   }
